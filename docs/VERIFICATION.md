@@ -374,3 +374,18 @@ SMOKE OK        （exit 0；taskkill 在 finally 中照常执行；errFile 成�
 处置：README 功能范围表、PLUGIN-RULES 第 1/3.3/4.4 章已按源码修订（references/implementation/typeDefinition 标注 ✅ + Mayoi ≥ 0.23.1；rename 与 document highlight 保持 ❌）。上游建议草稿（documentSymbol 消费 + codeAction 请求 × 0.23.3 source actions）见 `docs/ISSUE-lsp-symbols-and-actions.md`（**未提交，待用户确认**）。
 
 另：0.23.3 插件 JS API 扩展对本插件**无可落地增量**——manifest-only 无 JS；Java 高亮 Chroma 内置 java lexer 已覆盖（无需 lexerFile）；source actions/output panes 需要插件 JS 代码且 source actions 还依赖宿主先请求 codeAction（见上游建议草稿）。索引 PR mayoi-editor/plugins#1 仍 OPEN（尚无评审）。
+
+---
+
+## 上游 0.23.4–0.23.7 复查（2026-12-01 / 源码 = 1b3819d 即 v0.23.7）
+
+四个版本连发（11-24/25/28/30）。与本插件相关的宿主演进：
+
+| 版本 | 改动 | 对本插件 |
+|---|---|---|
+| 0.23.4 | Claude Code 主题、符号链接标记、Find in Files 跟随目录 symlink（#251） | 无影响；`vfs.Entry` 仅加 `Link` 字段（目录列表），**LSP spawn 路径未动** |
+| 0.23.5 | **LSP 文件监视**：`internal/lsp/filewatch.go`（+325）实现 `workspace/didChangeWatchedFiles`，经 `client/registerCapability` 响应服务器动态注册 | Java 用户的构建文件（pom.xml/gradle）在编辑器外变更后 jdtls 自动感知，不再需要重开文件夹 |
+| 0.23.6 | Windows 上 WSL 文件夹与 Linux SSH 主机的跳转/诊断修复；**Remote SSH 支持 Windows 主机**（OpenSSH Server，语言服务器同待遇）；hover 合并诊断；Change Language 切换语言会迁移 server；主题 `darkPath` | 遗留项 **A13（SSH 远端验收）** 的上游条件显著改善，有 SSH 环境时可补测；manifest `darkPath` 仅主题类插件相关 |
+| 0.23.7 | **`textDocument/codeAction` 落地**（`internal/lsp/codeaction.go` +264、`cmd/mayoi/lspactions.go`）：新设置 `organizeImportsOnSave` / `fixAllOnSave`（按语言 JSON，如 `{"java": true}`，文件夹可覆盖，默认关），手动保存时发 `source.organizeImports` / `source.fixAll` 并应用编辑，与 formatOnSave 共享 1.5s 时限；另有机型图标主题（VS Code 格式 `iconThemes` 清单贡献）、`editor/context` 插件菜单、LSP 生命周期（文件夹关闭即停服务器）、Windows 大小写路径符号导航重复 tab 修复 | **issue [sorrycc/Mayoi#254](https://github.com/sorrycc/Mayoi/issues/254) 建议二部分落地**：codeAction 已请求但仅限保存时 source 动作——尚未做「服务器动作 → 插件 source actions」的通用桥接，codeLens（jdtls run/debug）仍无；建议一 documentSymbol 仍未实现（`internal/symbols` 正则方案未变） |
+
+README 设置章节已补 Java 的保存动作用法。#254 与索引 PR mayoi-editor/plugins#1 均 OPEN、无上游响应（#254 发布 5 天）。

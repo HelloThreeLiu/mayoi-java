@@ -119,6 +119,21 @@ curl -fsSL https://raw.githubusercontent.com/HelloThreeLiu/mayoi-java/main/boots
 也可在 settings.json 的 `languageServers` 下按服务器 id `java.server` 覆盖
 `initializationOptions` 等（见官方 `docs/SETTINGS.md`）。
 
+### 保存时整理 import / 自动修复（Mayoi ≥ 0.23.7，宿主提供）
+
+设置里对 `java` 语言打开后，每次**手动保存**会经 LSP 让 jdtls 整理 import
+（`source.organizeImports`）并应用自动修复（`source.fixAll`），随后按 `formatOnSave`
+走格式化（三者共享 1.5 秒保存时限；Auto Save 不触发；两项默认关闭、可按文件夹在
+`<项目>/.mayoi/settings.json` 覆盖）：
+
+```json
+"organizeImportsOnSave": { "java": true },
+"fixAllOnSave": { "java": true }
+```
+
+只应用当前文件内的直接文本编辑；需要命令/跨文件的动作会被跳过（jdtls 的
+`java.saveActions.organizeImports` 服务端配置是另一条路径，二者取一即可）。
+
 ## 已知限制
 
 - 受管运行时占用约 240MB 磁盘（实测；`%LOCALAPPDATA%\mayoi-java` / `~/.local/share/mayoi-java`）；删除该目录后重跑引导脚本即可重置。重跑引导脚本也会把受管 JRE 升级到 TUNA 上的最新 25.x（`.jre-version` marker 版本比较驱动）；受管 jdtls 同理按 marker 升级（随插件发布更新版本号）。

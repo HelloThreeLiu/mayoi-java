@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.2.2] - 2026-12-01
 
 ### Added
 - README 设置章节：Mayoi 0.23.7 起可用宿主设置 `organizeImportsOnSave` / `fixAllOnSave`（按语言 JSON、文件夹可覆盖）在手动保存时让 jdtls 整理 import / 应用自动修复（issue #254 建议二**部分落地**——仅限保存时 source 动作；`textDocument/documentSymbol` 与 codeLens run/debug 仍未实现，建议保持有效）

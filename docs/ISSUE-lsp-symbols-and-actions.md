@@ -1,6 +1,7 @@
 # 上游建议：LSP documentSymbol 与 codeAction 客户端支持
 
 > 状态：**已提交 → [sorrycc/Mayoi#254](https://github.com/sorrycc/Mayoi/issues/254)**（2026-11-24，英文正文）。
+> 2026-12-01 跟进评论：确认 0.23.7 已部分实现建议二（保存时 codeAction，`organizeImportsOnSave`/`fixAllOnSave`），剩余 documentSymbol 与 source-actions 桥接仍开放 → [评论](https://github.com/sorrycc/Mayoi/issues/254#issuecomment-7297552004)。
 > 目标仓库：sorrycc/Mayoi。依据：v0.23.3 源码（本机 F:\VibeCodingProject\Mayoi = 106341f）
 > + jdtls 1.63.0 initialize 响应实证（Windows 本机探测：documentSymbolProvider /
 > codeActionProvider / codeLensProvider 均 PRESENT）。

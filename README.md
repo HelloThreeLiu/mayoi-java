@@ -9,7 +9,7 @@
 
 由 Mayoi 宿主 LSP 客户端提供（本插件只是把 jdtls 接进来）：
 
-- ✅ 诊断（Problems）、hover、跳转到定义（F12 / ⌘-click）、补全（⌃Space）、格式化
+- ✅ 诊断（Problems）、hover、跳转到定义（F12 / ⌘-click）、补全（≥ 0.23.8 输入即弹出并自动应用 jdtls 的 import 编辑；⌃Space 重新唤起）、格式化
 - ✅ 查找引用（Shift+F12）、转到实现（⌘/Ctrl+F12）、转到类型定义（无默认键，可自行绑定）
   —— 需 **Mayoi ≥ 0.23.1**（上游 #211；0.23.3 源码 `commands.go` 注册 + 本机
   `go test -run TestFindReferencesPicker` PASS）
@@ -27,7 +27,7 @@ Java 语法高亮由 Mayoi 内置（Chroma lexer）提供，插件无需贡献�
 
 | 依赖 | 要求 | 说明 |
 |---|---|---|
-| Mayoi | >= 0.19.0 | 已在 Mayoi 0.23.1–0.23.7 完成真机验收/日常使用 |
+| Mayoi | >= 0.19.0 | 已在 Mayoi 0.23.1–0.23.8 完成真机验收/日常使用 |
 | 网络 | 初次使用 | 需联网下载约 105MB（受管 JRE 约 56MiB + jdtls 约 49MB） |
 
 以下依赖由引导脚本自动满足（或已存在时自动跳过）：JDK/JRE 21+（最新 jdtls 需 25+，受管 JRE 25 随引导安装）、Python 3.9+（仅当使用你自装的官方 bin/jdtls 启动器时）、jdtls 1.63.0。
@@ -137,15 +137,14 @@ curl -fsSL https://raw.githubusercontent.com/HelloThreeLiu/mayoi-java/main/boots
 ## 已知限制
 
 - 受管运行时占用约 240MB 磁盘（实测；`%LOCALAPPDATA%\mayoi-java` / `~/.local/share/mayoi-java`）；删除该目录后重跑引导脚本即可重置。重跑引导脚本也会把受管 JRE 升级到 TUNA 上的最新 25.x（`.jre-version` marker 版本比较驱动）；受管 jdtls 同理按 marker 升级（随插件发布更新版本号）。
-- Mayoi 0.23 的补全命令（Complete Word）默认无快捷键，建议在设置中自行绑定（如 Ctrl+Alt+Space），或经命令面板触发。
+- 补全触发：Mayoi **≥ 0.23.8** 输入类名/方法名即自动弹出补全（`.` 等触发符立即弹出，↑↓ 选择、Enter/Tab 接受），完成包名/类名时 **jdtls 提供的 import 编辑自动应用**；⌃Space（Complete Word）用于在关闭后重新唤起。Mayoi **≤ 0.23.7** 只能手动触发，且 Complete Word 默认无快捷键——建议在设置中自行绑定（如 Ctrl+Alt+Space），或经命令面板触发。
 - JVM 内存：启动器内置参数只有 `-Xms256m`，无 `-Xmx`（JVM 默认上限 = 物理内存 1/4）。大项目用户建议设置 `plugins.java.jvmArgs = ["-Xmx1g"]` 限制堆上限（参数追加在内置项之后，后写胜出）。内存实测参考：小型项目空闲态工作集 ~270MB / 提交 ~460MB。
 - 修改 `jvmArgs` 后需重启语言服务器（如重启 Mayoi）方对新启动的进程生效：Mayoi 的设置热加载仅对 `initializationOptions` 变更自动重启服务器，`args` 变更不在其列。
 
 ## 常见问题
 
-**完全无反应 / 无补全快捷键？**
-Mayoi 0.23 的补全命令（Complete Word）默认无快捷键：在设置中自行绑定（如 Ctrl+Alt+Space），
-或经命令面板触发。
+**完全无反应 / 无补全弹出？**
+Mayoi **≥ 0.23.8** 输入即自动弹出补全，无需绑定快捷键；若仍不弹出，先确认编辑器语言被识别为 Java（状态栏点语言或 Change Language… 可改），再按下方排查条目查服务器状态。Mayoi **≤ 0.23.7** 补全只能经 Complete Word 手动触发，且默认无快捷键：在设置中自行绑定（如 Ctrl+Alt+Space）或经命令面板触发。
 
 **首次打开项目较慢？**
 jdtls 首次导入项目需要时间（本项目实测约 25s，大项目 160s+）。导入完成后，后续打开秒开。

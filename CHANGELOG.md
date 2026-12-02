@@ -3,6 +3,11 @@
 All notable changes to this project are documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- README 补全文档按 Mayoi 0.23.8 勘误：输入即自动弹出补全（宿主 `completion.go`，完成包名/类名时自动应用 jdtls 的 import `additionalTextEdits`），Complete Word（⌃Space）为关闭后重新唤起；原「Complete Word 默认无快捷键」的手动触发指引改为仅适用于 ≤ 0.23.7；真机验收口径更新至 0.23.8
+
 ## [0.2.2] - 2026-12-01
 
 ### Added
